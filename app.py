@@ -9,7 +9,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from dotenv import load_dotenv
 from src.prompt import *
 import os
-
+load_dotenv()
 app = Flask(__name__)
 
 PINECONE_API_KEY = os.getenv("PINECONE_API_KEY")
@@ -28,7 +28,7 @@ retriever = docsearch.as_retriever(search_type="similarity", search_kwargs={"k":
 chatModel = ChatGoogleGenerativeAI(
     model="gemini-2.5-pro",
     temperature=0.3,
-    google_api_key="GEMINI_API_KEY "
+    google_api_key= GEMINI_API_KEY  
 )
 prompt=ChatPromptTemplate.from_messages(
     [
@@ -39,8 +39,6 @@ prompt=ChatPromptTemplate.from_messages(
 question_answer_chain = create_stuff_documents_chain(chatModel, prompt)
 rag_chain=create_retrieval_chain(retriever,question_answer_chain)
 
-
-load_dotenv()
 
 @app.route('/')
 def index():
