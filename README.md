@@ -1,4 +1,4 @@
-# Build-a-complete -Medical_chatbot-with-LLMs_Langchain-Pinecone-Flask-AWS
+# Build-a-complete -Medical_chatbot-with-LLMs_Langchain-Pinecone-Flask
 
 # How to runs
 #### STEPS:
